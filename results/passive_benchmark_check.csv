@@ -1,0 +1,26 @@
+group,code,name,n_months,alpha_ann,alpha_t,MF,SMB,HML,WML,r2
+passive,147622,"Motilal Oswal Nifty Midcap 150 Index Fund (Direct, Growth)",75,0.0360,1.4327,0.9870,0.1831,0.0980,-0.1209,0.9072
+passive,147623,"Motilal Oswal Nifty Smallcap 250 Index Fund (Direct, Growth)",75,-0.0187,-0.6405,1.0050,0.5354,0.2614,0.0113,0.9342
+active Mid Cap,119620,Aditya Birla Sun Life Midcap Fund - Direct Plan - GROWTH,75,0.0119,0.4084,0.9056,0.2531,0.0959,-0.1057,0.8742
+active Mid Cap,120505,Axis Midcap Fund - Direct Plan - Growth Option,75,0.0489,1.8139,0.8975,0.1036,-0.1312,-0.0499,0.8379
+active Mid Cap,119071,DSP Midcap Fund - Direct Plan - Growth,75,0.0218,0.8254,0.9302,0.2182,-0.0645,-0.1016,0.8668
+active Mid Cap,118533,Franklin India Mid Cap Fund - Direct Plan - Growth,75,0.0247,0.7710,0.9182,0.1785,0.0421,-0.1553,0.8530
+active Mid Cap,118989,HDFC Mid Cap Fund - Direct Plan - Growth Option,75,0.0533,1.9522,0.8847,0.2014,0.1171,-0.1155,0.8764
+active Mid Cap,120381,ICICI Prudential Mid Cap Fund - Direct Plan - Growth,75,0.0200,0.6014,0.9956,0.1773,0.1130,-0.0947,0.8801
+active Mid Cap,120403,Invesco India Mid Cap Fund - Direct Plan - Growth,75,0.0706,2.3924,0.9170,0.2593,-0.0306,-0.0280,0.8420
+active Mid Cap,119775,Kotak Mid Cap Fund - Direct Plan - Growth,75,0.0657,2.1331,0.9294,0.2582,-0.0274,-0.1464,0.8531
+active Mid Cap,118668,Nippon India Growth Mid Cap Fund - Direct Plan - Growth Option,75,0.0555,1.9509,0.9322,0.2241,0.0707,-0.1173,0.8645
+active Mid Cap,120841,Quant Mid Cap Fund - Direct Plan - Growth Option,75,0.0157,0.4751,1.0021,0.0797,0.1963,0.1427,0.8508
+active Mid Cap,119716,SBI MIDCAP FUND - Direct Plan - Growth,75,0.0477,1.5329,0.8710,0.2095,0.0705,-0.1669,0.8242
+active Mid Cap,119581,Sundaram Mid Cap Fund - Direct Plan - GROWTH,75,0.0349,1.0202,0.9416,0.2197,0.0137,-0.1092,0.8427
+active Mid Cap,119178,Tata Mid Cap Fund - Direct Plan - Growth Option,75,0.0364,1.3496,0.9237,0.1834,0.0153,-0.0540,0.8644
+active Mid Cap,118872,Taurus Mid Cap Fund - Direct Plan - Growth,75,-0.0124,-0.3859,0.8962,0.2585,0.1081,0.0049,0.8816
+active Mid Cap,120726,UTI - Mid Cap Fund - Direct Plan - Growth,75,0.0369,1.6496,0.9584,0.2550,-0.0507,-0.0963,0.9059
+active Small Cap,119556,Aditya Birla Sun Life Small Cap Fund - Direct Plan - GROWTH,75,-0.0175,-0.4887,0.9526,0.4601,0.1576,-0.0726,0.8750
+active Small Cap,119212,DSP Small Cap Fund - Direct Plan - Growth,75,0.0429,1.3957,0.8907,0.5977,0.1039,-0.0315,0.8928
+active Small Cap,118525,Franklin India Small Cap Fund - Direct Plan - Growth,75,0.0180,0.4615,0.9050,0.4291,0.1350,-0.0793,0.8677
+active Small Cap,120591,ICICI Prudential Small Cap Fund - Direct Plan - Growth,75,0.0402,1.0049,0.8567,0.4467,0.1354,-0.1169,0.8370
+active Small Cap,120164,Kotak Small Cap Fund - Direct Plan - Growth,75,0.0489,1.3068,0.9727,0.3931,0.0253,-0.1067,0.8480
+active Small Cap,118778,Nippon India Small Cap Fund - Direct Plan - Growth Option,75,0.0514,2.1493,0.9645,0.4409,0.1488,-0.0414,0.9120
+active Small Cap,120828,Quant Small Cap Fund - Direct Plan - Growth Option,75,0.0627,1.2107,1.0007,0.4549,0.3294,0.1881,0.8194
+active Small Cap,119588,Sundaram Small Cap Fund - Direct Plan - GROWTH,75,-0.0414,-0.9184,1.0643,0.3026,0.0613,-0.0728,0.7948

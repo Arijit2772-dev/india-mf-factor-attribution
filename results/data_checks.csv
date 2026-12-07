@@ -1,0 +1,7 @@
+code,date,nav,check,ret,month,missing_months
+120465,2013-04-07,0.0,non-positive/missing NAV (dropped),,,
+120503,2013-04-07,0.0,non-positive/missing NAV (dropped),,,
+120505,2013-04-07,0.0,non-positive/missing NAV (dropped),,,
+120494,2020-03-23,13.0424,daily |ret|>15%,-0.15102359641985352,,
+120828,2015-05-27,59.209,daily |ret|>15%,0.38825322391559225,,
+120828,2015-05-28,42.6657,daily |ret|>15%,-0.2794051579996285,,
