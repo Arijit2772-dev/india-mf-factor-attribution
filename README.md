@@ -1,5 +1,7 @@
 # What really drives Indian equity mutual fund returns?
 
+[![tests](https://github.com/Arijit2772-dev/india-mf-factor-attribution/actions/workflows/tests.yml/badge.svg)](https://github.com/Arijit2772-dev/india-mf-factor-attribution/actions/workflows/tests.yml)
+
 **Interactive website: https://arijit2772-dev.github.io/india-mf-factor-attribution/**
 
 Factor attribution of 81 Indian active equity mutual funds (direct plans, growth option) against the IIM Ahmedabad Fama-French-Momentum factors, February 2013 to December 2025 (155 months). Eight Nifty 50 index funds serve as controls.
@@ -18,6 +20,7 @@ After accounting for market, size, value and momentum exposure, do Indian active
 - **Measured alpha is positive and concentrated in mid and small caps.** The median 4-factor alpha is +2.4% a year net of fees. 22 of 81 funds have alpha t > 2: 11 of 15 mid-cap funds, 4 of 8 small-cap funds, and only 7 of the 58 large-cap, flexi-cap and ELSS funds. One fund has t < -2.
 - **Luck does not explain all 22, but the evidence is weaker than "22 vs 2" suggests.** Under a normal null you would expect 1.8 funds with t > 2. A zero-alpha bootstrap that keeps cross-fund correlation expects 2.9 on average, but its 95th percentile is 17 because fund residuals move together. 22 or more happened in 4.0% of bootstrap runs (p = 0.040).
 - **Part of the "alpha" is the factor model, not skill.** Nifty 50 index funds, which cannot pick stocks, get a 4-factor alpha of +0.7% to +1.2% a year. A passive Nifty Midcap 150 index fund gets +3.6% a year over Oct 2019 to Dec 2025, which equals the median active mid-cap fund (+3.6%) over the same window. Small caps look different: the passive Smallcap 250 index fund gets -1.9%, against a median of +4.2% for active small-cap funds, and 7 of 8 active funds beat it.
+- **Past alpha predicts future alpha only weakly.** Ranking funds each December by their previous 3-year alpha, the top fifth beat the bottom fifth by 2.1% a year of 4-factor alpha over the next year (t = 1.98, 2016-2025). Within categories the gap is 1.6% (t = 1.79). Rank correlation between past and next-year alpha averaged 0.20 and was positive in 8 of 10 years.
 
 ## Data
 
@@ -117,6 +120,29 @@ From `results/passive_benchmark_check.csv`.
 
 Over this window, a passive mid-cap index earns the same 4-factor "alpha" as the median active mid-cap fund, and 8 of 15 active mid-cap funds beat it. The IIMA size breakpoint is the 90th percentile of market cap in its universe, according to its breakpoint file. Many Nifty Midcap 150 stocks are therefore likely in the "big" group, and SMB would not capture a mid-cap premium. I did not verify this stock by stock. Small-cap funds did beat their passive index: 7 of 8 have a higher alpha than the Smallcap 250 fund. That result rests on 8 surviving funds and 75 months.
 
+### Does alpha persist? (`src/persistence.py`)
+
+A Carhart (1997) style test, using only information available at each ranking date:
+
+1. Every December from 2015 to 2024, estimate each active fund's 4-factor alpha over the previous 36 months (35 in 2015, because the data start in February 2013).
+2. Sort the 81 funds into quintiles by that alpha.
+3. Hold each quintile equal-weighted for the next 12 months.
+4. Regress the 120 months of post-ranking returns (Jan 2016 to Dec 2025) on the same four factors.
+
+| Quintile by past alpha | Return / yr | Post-ranking 4F alpha (%/yr) | t |
+|---|---|---|---|
+| Q1 (lowest) | 14.0% | +1.17 | 0.88 |
+| Q2 | 14.9% | +2.60 | 1.67 |
+| Q3 | 14.8% | +2.26 | 1.45 |
+| Q4 | 16.5% | +3.26 | 2.01 |
+| Q5 (highest) | 16.7% | +3.27 | 2.04 |
+| **Q5 − Q1** | | **+2.09** | **1.98** |
+
+Small-cap funds have high alpha in most windows, so a cross-category ranking could just pick up a premium the factors miss. Ranking on alpha minus the median of the fund's own category gives Q5 − Q1 = +1.62% a year (t = 1.79). The Spearman correlation between past 36-month alpha and next-year abnormal return (betas from the ranking window) averaged 0.20 across the 10 years, 0.12 within categories, and was negative in 2017 and 2021.
+
+The spread is monotone at the ends and borderline significant. There is some persistence, but not enough to pick funds with confidence over a 10-year sample.
+Sources: `results/alpha_persistence.csv`, `results/alpha_persistence_rank_corr.csv`.
+
 ### Rolling 36-month loadings
 
 ![Rolling loadings](results/figures/rolling_loadings.png)
@@ -129,7 +155,7 @@ The data show that this fund did not behave like an equity fund before mid-2019.
 
 ## Limitations
 
-- **Survivorship bias (funds).** Only funds alive in December 2025 under a current-category name are included. Funds merged or closed during 2013-2025 (there were many in the 2017-18 recategorisation) are missing, which biases measured alpha upward. The name filter also misses funds whose current names lack the keywords.
+- **Survivorship bias (funds).** Only funds alive in December 2025 under a current-category name are included. Funds merged or closed during 2013-2025 (there were many in the 2017-18 recategorisation) are missing, which biases measured alpha upward. It also affects the persistence test, in a direction that is hard to sign: weak funds that closed would have sat in the bottom quintile. The name filter also misses funds whose current names lack the keywords.
 - **Alpha is net of fees.** NAVs are after the expense ratio, so a zero alpha means the manager covered costs. I did not collect expense-ratio data, so I do not convert alphas to gross figures.
 - **Factor universe vs fund universe.** IIMA factors are built from a broad BSE+NSE universe, with the size breakpoint at the 90th percentile of market cap. Funds hold mostly large and mid-cap, liquid stocks. As a result, Nifty 50 index funds get R² of 0.84 against MF and a positive 4-factor alpha. Alpha levels depend on this choice, as the Nifty 50 robustness model and the passive mid-cap check show.
 - **Short sample.** The sample is 155 months from one market regime in which mid and small caps did very well. The passive check covers only 75 months. The Newey-West standard error of annualised 4-factor alpha is 1.95% a year for the median active fund (range 1.46% to 4.08%).
@@ -147,7 +173,10 @@ cd src
 ../.venv/bin/python regressions.py             # per-fund regressions, category summary, sanity checks
 ../.venv/bin/python bootstrap.py               # false-discovery bootstrap (about 25 s)
 ../.venv/bin/python passive_benchmark_check.py # mid/small-cap passive comparison
+../.venv/bin/python persistence.py             # does past alpha predict future alpha?
 ../.venv/bin/python figures.py                 # charts
+../.venv/bin/python export_site.py             # website data (docs/data.js)
+cd .. && .venv/bin/python -m pytest -q          # unit tests: Newey-West vs statsmodels, month-end returns, bootstrap null
 ```
 
 mfapi.in serves current data, so a later re-run can add NAVs after December 2025. The analysis window is fixed at 2013-02 to 2025-12 in `src/common.py`. Fund selection can change slightly if funds are merged or renamed.
@@ -155,10 +184,11 @@ mfapi.in serves current data, so a later re-run can add NAVs after December 2025
 ## Files
 
 - `results/fund_regressions.csv`: one row per fund with CAPM, 4-factor and N50 4-factor alphas, t-statistics, loadings and R².
-- `results/category_summary.csv`, `results/false_discovery_summary.csv`, `results/bootstrap_percentiles.csv`, `results/passive_benchmark_check.csv`, `results/index_fund_sanity.csv`, `results/index_fund_pipeline_check.csv`, `results/rolling_36m_loadings.csv`, `results/data_checks.csv`, `results/fund_returns_monthly.csv`. `results/bootstrap_tstats.npz` (the simulated t-statistics) is regenerated by `bootstrap.py` and not committed.
+- `results/category_summary.csv`, `results/false_discovery_summary.csv`, `results/bootstrap_percentiles.csv`, `results/passive_benchmark_check.csv`, `results/alpha_persistence.csv`, `results/alpha_persistence_rank_corr.csv`, `results/index_fund_sanity.csv`, `results/index_fund_pipeline_check.csv`, `results/rolling_36m_loadings.csv`, `results/data_checks.csv`, `results/fund_returns_monthly.csv`. `results/bootstrap_tstats.npz` (the simulated t-statistics) is regenerated by `bootstrap.py` and not committed.
 
 ## References
 
 - Agarwalla, Jacob and Varma, "Four factor model in Indian equities market", IIMA Working Paper; data library at faculty.iima.ac.in/iffm/Indian-Fama-French-Momentum/.
+- Carhart (1997), "On Persistence in Mutual Fund Performance", Journal of Finance.
 - Fama and French (2010), "Luck versus Skill in the Cross-Section of Mutual Fund Returns", Journal of Finance.
 - Kosowski, Timmermann, Wermers and White (2006), "Can Mutual Fund Stars Really Pick Stocks?", Journal of Finance.

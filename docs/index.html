@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,6 +21,7 @@
       <a href="#funds">Finding</a>
       <a href="#luck">Luck vs skill</a>
       <a href="#tilts">Tilts</a>
+      <a href="#persist">Persistence</a>
       <a href="#all-funds">All funds</a>
       <a href="#limits">Limits</a>
     </nav>
@@ -110,6 +111,21 @@
           No category leans toward momentum. If anything, managers tend to sell recent winners.</p>
       </div>
 
+      <div class="panel reveal" id="persist">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Does a good track record carry on?</h3>
+            <div class="panel-meta">Each December, funds are sorted into fifths by their alpha over the previous 3 years, then followed for a year</div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:6px"><table id="persist-table"></table></div>
+        <p class="panel-note">A little. Funds in the top fifth kept beating the bottom fifth by <strong class="num" data-k="mf.pAlpha"></strong>
+          a year (t = <span class="num" data-k="mf.pT"></span>), right at the edge of significance. Comparing funds only with others in their own
+          category gives <span class="num" data-k="mf.pCnAlpha"></span> (t = <span class="num" data-k="mf.pCnT"></span>). Past and next-year
+          alpha ranks were positively related in <span data-k="mf.pYears"></span> years (average rank correlation
+          <span class="num" data-k="mf.pRho"></span>). Weak persistence, not a reliable way to pick funds.</p>
+      </div>
+
       <div class="panel reveal" id="all-funds">
         <div class="panel-head">
           <div>
@@ -137,7 +153,7 @@
       <div class="panel reveal">
           
           <ul class="limits" style="columns:1;margin-top:10px">
-            <li>Only funds alive in 2025: closed and merged funds are missing, which flatters alpha.</li>
+            <li>Only funds alive in 2025: closed and merged funds are missing, which flatters alpha. Closed funds could also move the persistence result either way.</li>
             <li>Categories are today's SEBI labels; many funds changed mandate in 2017–18.</li>
             <li>The IIMA market factor covers all listed stocks, so even Nifty 50 index funds show small non-zero alpha.</li>
             <li>13 years of monthly data: alpha estimates are noisy for any single fund.</li>
@@ -156,7 +172,7 @@
 </footer>
 
 <div class="tip" id="tip" role="tooltip"></div>
-<script src="data.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="data.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
