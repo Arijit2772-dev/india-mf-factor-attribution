@@ -1,5 +1,7 @@
 # What really drives Indian equity mutual fund returns?
 
+**Interactive website: https://arijit2772-dev.github.io/india-mf-factor-attribution/**
+
 Factor attribution of 81 Indian active equity mutual funds (direct plans, growth option) against the IIM Ahmedabad Fama-French-Momentum factors, February 2013 to December 2025 (155 months). Eight Nifty 50 index funds serve as controls.
 
 Every number below comes from the scripts in `src/` and the CSVs in `results/`.
