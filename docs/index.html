@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>What really drives Indian mutual fund returns? · Arijit Singh</title>
+<meta name="description" content="Factor attribution of 81 Indian active equity mutual funds: how much is market, size, value and momentum, and how much is skill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Arijit Singh <span>· Mutual fund research</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#funds">Finding</a>
+      <a href="#luck">Luck vs skill</a>
+      <a href="#tilts">Tilts</a>
+      <a href="#all-funds">All funds</a>
+      <a href="#limits">Limits</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="data-error" class="wrap" hidden>
+    <p class="banner" role="alert">The data file (data.js) did not load, so charts and numbers can't be shown. Regenerate it with <code>src/export_site.py</code>.</p>
+  </div>
+
+  <section class="hero wrap" id="top">
+    <p class="eyebrow">Research · Indian mutual funds · 2013–2025 · Python</p>
+    <h1>What really drives mutual fund returns?</h1>
+    <p class="lede">I took <strong class="num" data-k="mf.nFunds"></strong> actively managed Indian equity funds and
+      split each one's return into what simply owning the market, small companies, cheap stocks or recent
+      winners would have earned, and what is left. Some funds do beat the model, but less clearly than it first looks.</p>
+    <div class="hero-links">
+      <a class="btn primary" href="#funds">See the result</a>
+      <a class="btn" href="https://github.com/Arijit2772-dev/india-mf-factor-attribution">Code and research note ↗</a>
+    </div>
+  </section>
+  <section class="block" id="funds">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">The core finding</p>
+        <h2>Mostly the market. Skill is harder to prove than it looks.</h2>
+        <p>I took <strong><span data-k="mf.nFunds"></span> actively managed funds</strong> with 13 years of monthly
+          returns (<span data-k="mf.period"></span>) and asked how much of each fund's return comes from simply
+          owning the market, small companies, cheap stocks or recent winners, and whether any genuine skill is
+          left after fees.</p>
+      </div>
+
+      <div class="kpis reveal">
+        <div class="kpi">
+          <div class="kpi-label">Explained by the market alone</div>
+          <div class="kpi-value num" data-k="mf.r2"></div>
+          <div class="kpi-sub">median share of a fund's ups and downs (R²)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Funds with "significant" alpha</div>
+          <div class="kpi-value num"><span data-k="mf.nSig"></span> <small style="font-size:15px;color:var(--ink-3)">of <span data-k="mf.nFunds"></span></small></div>
+          <div class="kpi-sub">luck alone would give ~<span class="num" data-k="mf.expected"></span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Chance it's all luck</div>
+          <div class="kpi-value num">p = <span data-k="mf.bootP"></span></div>
+          <div class="kpi-sub">from <span class="num">2,000</span> simulations</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Funds betting on momentum</div>
+          <div class="kpi-value num">0</div>
+          <div class="kpi-sub"><span class="num" data-k="mf.wmlNeg"></span> lean significantly against it</div>
+        </div>
+      </div>
+
+      <div class="grid-2" id="luck">
+        <div class="panel reveal">
+          <h3 class="panel-title">Luck or skill?</h3>
+          <div class="panel-meta">Number of funds at each alpha t-stat · bars = real funds · line = average of 2,000 "zero-skill" simulations</div>
+          <div id="t-hist" style="margin-top:10px"></div>
+          <p class="panel-note">If no fund had skill, results would look like the dashed line. Real funds sit to the right:
+            <span data-k="mf.nSig"></span> pass t &gt; 2. But funds own similar stocks and rise and fall together, so in
+            bad simulations up to 17 can pass by luck. That makes the evidence real (p = <span data-k="mf.bootP"></span>)
+            but weaker than "22 vs 2" suggests.</p>
+        </div>
+        <div class="panel reveal">
+          <h3 class="panel-title">Where the alpha shows up</h3>
+          <div class="panel-meta">Median yearly alpha by category (after fees) · label = funds with t &gt; 2</div>
+          <div id="cat-chart" style="margin-top:10px"></div>
+          <p class="panel-note">The mid-cap "skill" is suspect. A <strong>passive</strong> Nifty Midcap 150 index fund,
+            which picks nothing, scores <span class="num" data-k="mf.passiveMid"></span> on the same test (2019–25), the
+            same as the typical active mid-cap fund. The factor model misses the mid-cap premium. Small caps are
+            different: 7 of 8 active funds beat their passive index.</p>
+        </div>
+      </div>
+
+      <div class="panel reveal" id="tilts">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Factor tilts by category</h3>
+            <div class="panel-meta">Average exposure (beta) to each factor · 0 = no tilt</div>
+          </div>
+        </div>
+        <div id="tilt-chart"></div>
+        <p class="panel-note">Small-cap funds really do own small companies (the size tilt grows from large to small cap).
+          No category leans toward momentum. If anything, managers tend to sell recent winners.</p>
+      </div>
+
+      <div class="panel reveal" id="all-funds">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Every fund</h3>
+            <div class="panel-meta">Direct plan, growth option · <span data-k="mf.period"></span> · returns and alpha per year, net of fees</div>
+          </div>
+        </div>
+        <div class="controls">
+          <label class="sr" for="fund-q" hidden>Search funds</label>
+          <input type="search" id="fund-q" placeholder="Search fund or AMC…" aria-label="Search funds">
+          <select id="fund-cat" aria-label="Filter by category"><option value="">All categories</option></select>
+          <span class="count" id="fund-count" aria-live="polite"></span>
+        </div>
+        <div class="table-wrap table-scroll"><table id="fund-table"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="limits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">What these results can't tell you</p>
+        <h2>Limitations</h2>
+      </div>
+      <div class="panel reveal">
+          
+          <ul class="limits" style="columns:1;margin-top:10px">
+            <li>Only funds alive in 2025: closed and merged funds are missing, which flatters alpha.</li>
+            <li>Categories are today's SEBI labels; many funds changed mandate in 2017–18.</li>
+            <li>The IIMA market factor covers all listed stocks, so even Nifty 50 index funds show small non-zero alpha.</li>
+            <li>13 years of monthly data: alpha estimates are noisy for any single fund.</li>
+          </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--ink-2)">Arijit Singh</strong> · B.Tech Computer Engineering, Thapar Institute ·
+      <a href="https://github.com/Arijit2772-dev">GitHub</a> · <a href="https://github.com/Arijit2772-dev/india-mf-factor-attribution">Code and full research note for this project</a></p>
+    <p>Data: mutual fund NAVs published by AMFI, via mfapi.in; IIM Ahmedabad Indian Fama-French-Momentum factor library (Agarwalla, Jacob &amp; Varma). All numbers are generated by code in the linked repository. Research for learning purposes; not investment advice.</p>
+    <p>Layout patterns inspired by shadcn-fintech and Tremor.</p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="data.js?v=8"></script>
+<script src="app.js?v=8"></script>
+</body>
+</html>
